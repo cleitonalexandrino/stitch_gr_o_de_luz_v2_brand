@@ -43,10 +43,10 @@ export default function Navbar() {
       </div>
 
       {/* Barra Principal de Navegação */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-3">
         
         {/* Lado Esquerdo: Mobile Hamburguer + Emblema Botânico & Tipografia The Seasons */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 rounded-full text-[#1A1A1A] hover:bg-[#B3A374]/10 transition-colors"
@@ -57,15 +57,15 @@ export default function Navbar() {
             </span>
           </button>
 
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
             {/* Emblema Oficial com Iluminação Radiante e Moldura Circular */}
             <GraoDeLuzLogo size="md" />
 
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#1A1A1A] leading-none group-hover:text-[#B3A374] transition-colors">
+            <div className="flex flex-col shrink-0">
+              <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#1A1A1A] leading-tight whitespace-nowrap group-hover:text-[#B3A374] transition-colors">
                 Grão de Luz
               </span>
-              <span className="gdl-tracked-caps text-[10px] sm:text-[11px] text-[#B3A374] font-semibold mt-1">
+              <span className="gdl-tracked-caps text-[9px] sm:text-[10px] text-[#B3A374] font-semibold mt-0.5 whitespace-nowrap">
                 Velas Aromáticas
               </span>
             </div>
@@ -73,12 +73,12 @@ export default function Navbar() {
         </div>
 
         {/* Centro: Links de Navegação */}
-        <nav className="hidden md:flex items-center gap-2 lg:gap-3">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 min-w-0">
           {navLinks.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className={`px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
+              className={`px-2.5 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${
                 isActive(item.path)
                   ? 'text-[#1A1A1A] bg-[#B3A374]/20 border border-[#B3A374]/40 font-bold shadow-xs'
                   : 'text-[#1A1A1A]/80 hover:text-[#B3A374] hover:bg-[#B3A374]/10'
@@ -90,10 +90,10 @@ export default function Navbar() {
         </nav>
 
         {/* Lado Direito: Cartão Digital com Badges Redondos Dourados */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 shrink-0">
           
-          {/* Microcopy orientativa discreta em desktop */}
-          <span className="hidden xl:inline-block gdl-tracked-caps text-[9px] text-[#66615B] font-medium pr-1">
+          {/* Microcopy orientativa discreta apenas em telas bem largas */}
+          <span className="hidden 2xl:inline-block gdl-tracked-caps text-[9px] text-[#66615B] font-medium pr-1 whitespace-nowrap">
             Clique para interagir
           </span>
 

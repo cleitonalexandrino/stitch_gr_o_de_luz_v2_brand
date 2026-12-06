@@ -28,7 +28,7 @@ export default function ProdutoMorangoPage() {
     waxType: 'Cera de Coco e Gel Cristal Vegetal',
     wick: 'Pavio duplo de algodão trançado',
     inStock: true,
-    image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vela-geleia-morango.jpg',
     description: 'Doçura reconfortante inspirada nas tardes de domingo na cozinha da avó. Geleia de morango artesanal com toques cremosos de fava de baunilha de Madagascar e frutas vermelhas frescas colhidas à mão.',
     scentPyramid: {
       top: 'Morango Silvestre Fresco, Framboesa e Limão Siciliano',
@@ -39,8 +39,8 @@ export default function ProdutoMorangoPage() {
 
   const galleryImages = [
     product.image,
-    'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80'
+    '/images/vela-casamento-botanico.jpg',
+    '/images/vela-rechaud-botanico.jpg'
   ];
 
   const whatsappUrl = getProductWhatsAppUrl(product);

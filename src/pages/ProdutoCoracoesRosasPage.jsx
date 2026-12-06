@@ -27,7 +27,7 @@ export default function ProdutoCoracoesRosasPage() {
     waxType: 'Cera 100% Vegetal e Gel Cristal Transparente',
     wick: 'Pavio de algodão puro trançado',
     inStock: true,
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/vela-casamento-botanico.jpg',
     description: 'Chama serena e encantadora com pequenos corações de cera vegetal imersos em gel cristalino translúcido. Perfumada com peônias delicadas, lichia doce e um fundo almiscarado que aquece qualquer ambiente.',
     scentPyramid: {
       top: 'Lichia Rosa, Pétalas de Rosa Damascena e Folhas Verdes',
@@ -39,7 +39,7 @@ export default function ProdutoCoracoesRosasPage() {
   const galleryImages = [
     product.image,
     'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1000&q=80'
+    '/images/vela-geleia-morango.jpg'
   ];
 
   const whatsappUrl = getProductWhatsAppUrl(product);

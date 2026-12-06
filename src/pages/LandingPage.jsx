@@ -217,7 +217,7 @@ export default function LandingPage() {
             </div>
 
             {/* Filtros de Coleções Interativos na Vitrine Principal */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-6 mb-2" role="tablist">
+            <div className="flex flex-wrap items-center gap-2 pb-6 mb-2" role="tablist">
               {categories.map((cat) => (
                 <button
                   key={cat}

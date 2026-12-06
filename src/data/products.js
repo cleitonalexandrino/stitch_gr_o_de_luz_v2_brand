@@ -41,7 +41,7 @@ export const PRODUCTS = [
     wick: 'Pavio duplo de algodão trançado',
     featured: true,
     inStock: true,
-    image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=80',
+    image: '/images/vela-geleia-morango.jpg',
     description: 'Doçura reconfortante inspirada nas tardes de domingo na cozinha da avó. Geleia de morango artesanal com toques cremosos de fava de baunilha e frutas vermelhas frescas.',
     scentPyramid: {
       top: 'Morango Silvestre Fresco, Framboesa e Limão Siciliano',
@@ -91,7 +91,7 @@ export const PRODUCTS = [
     wick: 'Algodão puro',
     featured: false,
     inStock: true,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAPg5ap24DsGz_yn8ClkanzpGUoB_B9G6RxLDhFWdwN8XS-QXFV0EMBVQ5j-KRKQqkA2nY95DjsKX5hN2qyldHHDkSXcSWFzEqFsQCFgmVYiypxieeqKbjEHi15rBiBTWnhevQr_BJH_HOA_o5Lt19wxKn0YAyYvBVYqQjLuIDsYz5InQ48FKiyiXj2mQ44CWmgD3bxNIz7gwiB-75DUmkQ574Zd9ZfXW0geBnTZPn9B1bI3BxPT36sqw',
+    image: '/images/vela-casamento-botanico.jpg',
     description: 'Eternize o dia mais especial da sua vida com um mimo delicado e inesquecível. Embaladas em caixinhas de acetato transparente com laço de cetim e mini buquê de flores secas colhidas à mão.',
     scentPyramid: {
       top: 'Flor de Laranjeira e Bergamota Nobre',
@@ -116,7 +116,7 @@ export const PRODUCTS = [
     wick: 'Acompanha 2 velas tealight sem aroma para aquecimento',
     featured: true,
     inStock: true,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCzEoibtbartsIydsAfyFfQg3IuWEvz1yGkzPG1OMP8S4cc8m5lbmGHqKjMEPr1Y48g5COhnENqBmFk-tPEgVYQEYqEfR2i6eBvZesMo5Q-f61K8f3ePHO4aRKxyBLPaqsQfmmfW7d2p9f0PuIVyXD8wwvsjvkqLah-g9FE6ekn8RINcjWQUdArs8IGxUm97nOxMOZ04YKjbjLFQKTqP2FACvWxEepuPcQDwpYlbWzPlvmIxiM7pS4AXg',
+    image: '/images/vela-rechaud-botanico.jpg',
     description: 'Aqueça delicadamente as pastilhas aromáticas botânicas e preencha sua casa com perfumes puros e acolhedores. Feito em cerâmica refratária de acabamento rústico sofisticado.',
     scentPyramid: {
       top: 'Capim Limão e Alecrim Fresco',

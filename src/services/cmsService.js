@@ -51,7 +51,7 @@ export const DEFAULT_CMS_DATA = {
     heroDesktop: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1600&q=80',
     heroMobile: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80',
     promoBannerText: '✨ FRETE GRÁTIS NAS COMPRAS ACIMA DE R$ 99 PARA RAIO DE ATÉ 3KM • PAGAMENTO VIA PIX COM ATENDIMENTO HUMANIZADO',
-    eventsBanner: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+    eventsBanner: '/images/vela-casamento-botanico.jpg',
     eventsTitle: 'Lembrancinhas Especiais & Eventos',
     eventsSubtitle: 'Casamentos, maternidade, batizados e presentes corporativos feitos sob medida para a sua história.'
   },
@@ -75,7 +75,7 @@ export const DEFAULT_CMS_DATA = {
       title: 'Vela Pianezza Geleia de Morango',
       subtitle: 'Aroma doce e nostálgico de compota artesanal de morango silvestre, framboesa e baunilha com pavio duplo.',
       price: 49.90,
-      image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/vela-geleia-morango.jpg',
       link: '/produto/morango',
       productId: 'morango',
       active: true
@@ -86,7 +86,7 @@ export const DEFAULT_CMS_DATA = {
       title: 'Vela Casamento Rústico & Botânico',
       subtitle: 'Pote de vidro com flores secas da estação, laço em rami natural e tampa de cortiça personalizada.',
       price: 18.50,
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/vela-casamento-botanico.jpg',
       link: '/orcamento-eventos',
       productId: 'vela-casamento',
       active: true
@@ -97,7 +97,7 @@ export const DEFAULT_CMS_DATA = {
       title: 'Mini Velas Rechaud Botânicas (Kit 6 un)',
       subtitle: 'Velas aromáticas para rituais de banho, difusores cerâmicos e aconchego imediato com queima limpa.',
       price: 29.90,
-      image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80',
+      image: '/images/vela-rechaud-botanico.jpg',
       link: '/produto/rechaud',
       productId: 'rechaud',
       active: true
@@ -222,6 +222,38 @@ function writeStorage(key, val) {
   }
 }
 
+// Substitui automaticamente URLs de placeholder antigas que não eram velas, sem apagar fotos personalizadas
+function migrateLegacyPlaceholders(data) {
+  if (!data) return data;
+  const mapUrl = (url) => {
+    if (typeof url !== 'string') return url;
+    if (url.includes('photo-1572635196237-14b3f281503f')) return '/images/vela-geleia-morango.jpg';
+    if (url.includes('photo-1519741497674-611481863552')) return '/images/vela-casamento-botanico.jpg';
+    if (url.includes('photo-1509316975850-ff9c5deb0cd9')) return '/images/vela-rechaud-botanico.jpg';
+    return url;
+  };
+  let changed = false;
+  if (data.banners?.eventsBanner) {
+    const next = mapUrl(data.banners.eventsBanner);
+    if (next !== data.banners.eventsBanner) { data.banners.eventsBanner = next; changed = true; }
+  }
+  if (Array.isArray(data.heroCarousel)) {
+    data.heroCarousel = data.heroCarousel.map(slide => {
+      const next = mapUrl(slide.image);
+      if (next !== slide.image) { changed = true; return { ...slide, image: next }; }
+      return slide;
+    });
+  }
+  if (Array.isArray(data.products)) {
+    data.products = data.products.map(prod => {
+      const next = mapUrl(prod.image);
+      if (next !== prod.image) { changed = true; return { ...prod, image: next }; }
+      return prod;
+    });
+  }
+  return { data, changed };
+}
+
 export const cmsService = {
   // Retorna os dados que estão PUBLICADOS (o cliente final vê apenas isso)
   getPublished() {
@@ -240,7 +272,9 @@ export const cmsService = {
     if (!data.faq || !Array.isArray(data.faq) || data.faq.length === 0) {
       data.faq = DEFAULT_CMS_DATA.faq;
     }
-    return data;
+    const migrated = migrateLegacyPlaceholders(data);
+    if (migrated.changed) writeStorage(STORAGE_KEY_PUBLISHED, migrated.data);
+    return migrated.data;
   },
 
   // Retorna os dados do RASCUNHO (usado pela Dona e colaboradores no /admin)
@@ -262,7 +296,9 @@ export const cmsService = {
     if (!draft.faq || !Array.isArray(draft.faq) || draft.faq.length === 0) {
       draft.faq = DEFAULT_CMS_DATA.faq;
     }
-    return draft;
+    const migrated = migrateLegacyPlaceholders(draft);
+    if (migrated.changed) writeStorage(STORAGE_KEY_DRAFT, migrated.data);
+    return migrated.data;
   },
 
   // Salva alterações no RASCUNHO (Não afeta o site no ar!)

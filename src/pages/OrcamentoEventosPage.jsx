@@ -281,7 +281,7 @@ export default function OrcamentoEventosPage() {
             <div className="p-6 rounded-3xl bg-surface-container-low border border-outline-variant/40 space-y-4 shadow-sm">
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-surface-container">
                 <img
-                  src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                  src="/images/vela-casamento-botanico.jpg"
                   alt="Lembrancinha de Casamento Grão de Luz"
                   className="w-full h-full object-cover"
                 />
