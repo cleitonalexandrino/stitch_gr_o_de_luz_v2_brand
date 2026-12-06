@@ -244,6 +244,7 @@ export function CartProvider({ children }) {
       value={{
         items,
         totalItemsCount,
+        totalItems: totalItemsCount,
         addToCart,
         removeFromCart,
         updateQuantity,

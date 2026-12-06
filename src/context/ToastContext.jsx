@@ -19,7 +19,7 @@ export function ToastProvider({ children }) {
   }, []);
 
   return (
-    <ToastContext.Provider value={{ addToast }}>
+    <ToastContext.Provider value={{ addToast, show: addToast }}>
       {children}
       {/* Toast Container */}
       <aside aria-label="Notificações do sistema" className="fixed top-5 right-5 z-[99999] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0">

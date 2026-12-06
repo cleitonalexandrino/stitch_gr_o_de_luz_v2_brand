@@ -109,7 +109,8 @@ export default function AdminLogin() {
             </button>
           </form>
 
-          {/* Atalhos de Acesso Rápido para Demonstração / Testes */}
+          {/* Atalhos de Acesso Rápido exibidos apenas em ambiente local de desenvolvimento */}
+          {import.meta.env.DEV && (
           <div className="mt-8 pt-6 border-t border-outline-variant/30 text-center">
             <span className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider block mb-3">
               ⚡ Acesso Rápido para Administradores
@@ -158,6 +159,7 @@ export default function AdminLogin() {
               </button>
             </div>
           </div>
+          )}
 
           <div className="mt-6 text-center">
             <Link
