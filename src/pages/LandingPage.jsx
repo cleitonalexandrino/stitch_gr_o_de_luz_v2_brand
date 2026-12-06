@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import MainFooter from '../components/layout/MainFooter';
 import SeoHead from '../components/seo/SeoHead';
 import FaqSection from '../components/sections/FaqSection';
 import HeroCandleCarousel from '../components/home/HeroCandleCarousel';
+import GraoDeLuzLogo from '../components/common/GraoDeLuzLogo';
+import { WhatsAppIcon, InstagramIcon, TapHandIcon } from '../components/common/BrandIcons';
 import { useCms } from '../context/CmsContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 
 export default function LandingPage() {
-  const navigate = useNavigate();
   const { cms, getProductWhatsAppUrl } = useCms();
   const { addToCart } = useCart();
   const toast = useToast();
@@ -40,12 +41,11 @@ export default function LandingPage() {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product, 1);
-    toast.show(`"${product.title}" adicionada à sua sacola!`, 'success');
+    toast.show(`"${product.title}" adicionada à sacola.`, 'success');
   };
 
   return (
-    <div className="bg-[#EFEBEB] text-[#1A1A1A] flex flex-col min-h-screen">
-      {/* Otimização de SEO On-Page, Open Graph e E-E-A-T */}
+    <div className="bg-[#EFEBEB] text-[#2B2620] flex flex-col min-h-screen">
       <SeoHead
         title="Velas Aromáticas Artesanais 100% Vegetais | Grão de Luz"
         description="Velas botânicas derramadas à mão em São Paulo Capital com cera de coco e pavio de algodão. Aromaterapia pura e acolhedora. Peça via Pix no WhatsApp!"
@@ -57,136 +57,162 @@ export default function LandingPage() {
       <Navbar />
 
       <main className="flex-1">
-        
-        {/* HERO SECTION COM HALO LUMINOSO DE VELA & MOLDURA FINA DOURADA */}
-        <section className="relative overflow-hidden py-12 lg:py-20 border-b border-[#B3A374]/30 gdl-candlelight-soft" aria-label="Apresentação do Ateliê Botânico">
-          
-          {/* Luz de Fundo Difusa Candlelight Bloom */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#FFBB3E]/20 blur-3xl pointer-events-none -z-10"></div>
-
+        {/* 1. ABERTURA EDITORIAL DO ATELIÊ */}
+        <section
+          className="relative overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-[#B3A374]/35 gdl-candlelight-soft"
+          aria-label="Apresentação do Ateliê Grão de Luz"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              
-              {/* Coluna da Esquerda: Storytelling, Tipografia The Seasons & Badges de Ação */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Coluna Editorial Esquerda */}
               <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-                
-                {/* Badge Botânico com Moldura Fina Dourada */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FBF9F9] text-[#1A1A1A] border border-[#B3A374] shadow-xs">
-                  <span className="material-symbols-outlined text-sm text-[#FFBB3E]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                    spa
-                  </span>
-                  <span className="gdl-tracked-caps text-[10px] font-semibold text-[#1A1A1A]">
-                    {pitches.heroBadge || 'Ateliê Botânico • Feito à Mão em São Paulo'}
-                  </span>
-                </div>
-
-                {/* H1 Semântico Único com The Seasons (Foco na Palavra-chave Principal) */}
-                <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1A1A1A] leading-[1.12]">
-                  {pitches.heroTitle || 'Velas Aromáticas Artesanais em Cera 100% Vegetal'}
-                </h1>
-
-                {/* Subtítulo em Open Sans com respiro */}
-                <p className="text-base sm:text-lg text-[#59534E] max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                  {pitches.heroSubtitle || 'Velas botânicas com blend exclusivo de ceras 100% vegetais de coco e palma, pavio de puro algodão e fragrâncias que transformam sua casa em um refúgio acolhedor.'}
+                <p className="text-xs sm:text-[13px] text-[#806739] font-medium tracking-wide">
+                  {pitches.heroBadge || 'Feito à mão em São Paulo · Cera 100% vegetal'}
                 </p>
 
-                {/* Botões de Ação com Estilo Dourado / Cartão Digital */}
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                <h1 className="font-serif font-normal text-4xl sm:text-5xl lg:text-[58px] text-[#2B2620] leading-[1.06]">
+                  {pitches.heroTitle || 'Aqueça sua alma com a luz pura da natureza'}
+                </h1>
+
+                <p className="text-base sm:text-[17px] text-[#5E5850] max-w-[54ch] mx-auto lg:mx-0 leading-[1.68]">
+                  {pitches.heroSubtitle || 'Velas botânicas aromáticas com cera de coco, pavio de puro algodão e fragrâncias que transformam sua casa em um refúgio acolhedor.'}
+                </p>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                   <Link
-                    to="/loja"
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#B3A374] hover:bg-[#A39263] text-white font-semibold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                    to={pitches.heroCtaLink || '/loja'}
+                    className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#806739] hover:bg-[#6B552D] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-candle"
                   >
-                    <span className="material-symbols-outlined text-lg">storefront</span>
-                    <span>{pitches.heroCtaText || 'Explorar Coleções'}</span>
+                    <span>{pitches.heroCtaText || 'Explorar catálogo'}</span>
                   </Link>
 
                   <a
                     href={directWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#FBF9F9] hover:bg-[#F2ECE8] text-[#1A1A1A] border border-[#B3A374] font-semibold text-xs uppercase tracking-wider shadow-xs transition-all flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#FAF8F7] hover:bg-[#E6DFD8] text-[#2B2620] border border-[#B3A374] font-semibold text-sm transition-colors flex items-center justify-center gap-2.5"
                   >
-                    <span className="material-symbols-outlined text-lg text-[#B3A374]">chat</span>
-                    <span>Pedir no WhatsApp (Pix)</span>
+                    <WhatsAppIcon className="w-4 h-4 text-[#806739]" />
+                    <span>Pedir pelo WhatsApp (Pix)</span>
                   </a>
                 </div>
 
-                {/* Bloco Cartão Digital de Interação Rápida */}
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 text-xs text-[#66615B] border-t border-[#B3A374]/20">
-                  <div className="flex items-center gap-2">
-                    <span className="gdl-tracked-caps text-[9px] font-bold text-[#B3A374]">
-                      Interaja com a Artesã:
-                    </span>
-                    <a
-                      href={directWhatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="gdl-action-circle w-9 h-9"
-                      title={`Falar no WhatsApp da Artesã ${artisanName}`}
-                    >
-                      <span className="material-symbols-outlined text-base">chat</span>
-                    </a>
-                    <a
-                      href={instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="gdl-action-circle w-9 h-9 bg-[#B3A374]/80 hover:bg-[#B3A374]"
-                      title="Instagram Oficial Grão de Luz"
-                    >
-                      <span className="material-symbols-outlined text-base">photo_camera</span>
-                    </a>
+                <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-[#5E5850] border-t border-[#B3A374]/25">
+                  <div className="flex items-center gap-1.5">
+                    <div className="flex items-center text-[#FFBB3E]" aria-hidden="true">
+                      {[...Array(5)].map((_, i) => (
+                        <span
+                          key={i}
+                          className="material-symbols-outlined text-[15px]"
+                          style={{ fontVariationSettings: "'FILL' 1" }}
+                        >
+                          star
+                        </span>
+                      ))}
+                    </div>
+                    <span className="font-semibold text-[#2B2620]">4.9</span>
+                    <span>Mais de 500 lares iluminados</span>
                   </div>
 
-                  <span className="hidden sm:inline text-[#B3A374]">•</span>
+                  <span className="hidden sm:inline text-[#B3A374]" aria-hidden="true">|</span>
 
-                  <div className="flex items-center gap-1 text-[#FFBB3E]">
-                    {[...Array(5)].map((_, i) => (
-                      <span key={i} className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>
-                        star
-                      </span>
-                    ))}
-                    <span className="text-xs text-[#1A1A1A] font-semibold ml-1">
-                      4.9 (Mais de 500 lares iluminados)
-                    </span>
-                  </div>
+                  <span>Derramadas artesanalmente por {artisanName}</span>
                 </div>
-
               </div>
 
-              {/* Coluna da Direita: Carrossel de Velas em Destaque com Moldura Dourada & Halo */}
+              {/* Coluna Direita: Vitrine Rotativa da Artesã */}
               <div className="lg:col-span-5">
                 <HeroCandleCarousel />
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* 4 PILARES COM MOLDURA DOURADA & PAPEL TIMBRADO */}
-        <section className="py-16 bg-[#EFEBEB] border-b border-[#B3A374]/30 relative" aria-labelledby="diferenciais-heading">
+        {/* 2. TOTEM ARQUITETÔNICO OFICIAL DA MARCA (Fiel ao PDF 2: Horizonte Bipartido + Medalhão Luminoso + Interação) */}
+        <section aria-label="Cartão interativo oficial Grão de Luz" className="border-b border-[#B3A374]/35">
+          {/* Horizonte Superior (#DDD9D2) encontrando o Campo Ouro Botânico (#B3A374) */}
+          <div className="gdl-horizon-split pt-12 pb-10 sm:pt-14 sm:pb-12 px-4">
+            <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
+              {/* Medalhão Circular Creme Luminoso sobre a linha do horizonte */}
+              <GraoDeLuzLogo size="hero" variant="medallion" />
+
+              {/* Dois Círculos Bronze-Ouro Interativos (WhatsApp & Instagram Oficiais) */}
+              <div className="mt-7 flex items-center justify-center gap-7 sm:gap-9">
+                <a
+                  href={directWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gdl-bronze-circle w-16 h-16 sm:w-[72px] sm:h-[72px] shadow-md"
+                  title={`Conversar com ${artisanName} no WhatsApp`}
+                  aria-label={`Conversar com ${artisanName} no WhatsApp`}
+                >
+                  <WhatsAppIcon className="w-8 h-8 sm:w-9 sm:h-9" />
+                </a>
+
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gdl-bronze-circle w-16 h-16 sm:w-[72px] sm:h-[72px] shadow-md"
+                  title="Visitar Instagram @grao.de_luz"
+                  aria-label="Visitar Instagram oficial Grão de Luz"
+                >
+                  <InstagramIcon className="w-8 h-8 sm:w-9 sm:h-9" />
+                </a>
+              </div>
+
+              {/* Ícone de Mão de Toque + Pílula Oficial "CLIQUE NOS ÍCONES PARA INTERAGIR" */}
+              <div className="mt-4 flex flex-col items-center gap-2">
+                <TapHandIcon className="w-9 h-10 text-[#7A6234]" />
+                <div className="px-6 py-1.5 rounded-full bg-[#806739] text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase shadow-xs">
+                  CLIQUE NOS ÍCONES PARA INTERAGIR
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Faixa de Assinatura Tipográfica em Linho (#EFEBEB) com The Seasons + Open Sans */}
+          <div className="bg-[#EFEBEB] py-7 px-4 text-center border-t border-[#B3A374]/25">
+            <p className="font-serif font-normal text-4xl sm:text-5xl text-[#B3A374] leading-none">
+              Grão de Luz
+            </p>
+            <p className="gdl-brand-sub text-[11px] sm:text-xs text-[#B3A374] font-semibold mt-2">
+              VELAS AROMÁTICAS
+            </p>
+          </div>
+        </section>
+
+        {/* 3. ESSÊNCIA DO ATELIÊ ( Livro-Razão Botânico em 4 Colunas com Filetes Finos, sem caixas genéricas ) */}
+        <section
+          className="py-14 sm:py-16 bg-[#F8F6F5] border-b border-[#B3A374]/35"
+          aria-labelledby="diferenciais-heading"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="gdl-tracked-caps text-xs font-bold text-[#B3A374] block mb-1">
-                Autenticidade &amp; Luz Pura
-              </span>
-              <h2 id="diferenciais-heading" className="font-serif text-2xl sm:text-4xl font-bold text-[#1A1A1A]">
-                A Essência do Ateliê Grão de Luz
+            <div className="max-w-2xl mb-10">
+              <h2
+                id="diferenciais-heading"
+                className="font-serif font-normal text-3xl sm:text-4xl text-[#2B2620]"
+              >
+                A essência do ateliê
               </h2>
+              <p className="text-sm text-[#5E5850] mt-2 leading-relaxed">
+                Matérias-primas limpas, perfumaria botânica e produção em pequenos lotes.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#B3A374]/30 border-t border-b border-[#B3A374]/30">
               {(pitches.values || []).map((val, idx) => (
                 <article
                   key={idx}
-                  className="p-6 rounded-2xl bg-[#FBF9F9] border border-[#B3A374]/60 hover:border-[#B3A374] hover:shadow-lg transition-all flex flex-col items-center text-center space-y-3 relative group"
+                  className="py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0 space-y-2.5"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#B3A374]/15 border border-[#B3A374] text-[#B3A374] flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <span className="material-symbols-outlined text-2xl">{val.icon}</span>
-                  </div>
-                  <h3 className="font-serif text-lg font-bold text-[#1A1A1A]">
+                  <span className="material-symbols-outlined text-2xl text-[#806739]">
+                    {val.icon}
+                  </span>
+                  <h3 className="font-serif font-normal text-xl text-[#2B2620]">
                     {val.title}
                   </h3>
-                  <p className="text-xs text-[#59534E] leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#5E5850] leading-relaxed">
                     {val.desc}
                   </p>
                 </article>
@@ -195,120 +221,135 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* VITRINE DE PRODUTOS BOTÂNICOS */}
-        <section className="py-16 bg-[#E5DFD9]/40 border-b border-[#B3A374]/30" aria-labelledby="vitrine-heading">
+        {/* 4. VITRINE DE VELAS AROMÁTICAS */}
+        <section
+          className="py-16 sm:py-20 bg-[#EFEBEB] border-b border-[#B3A374]/35"
+          aria-labelledby="vitrine-heading"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <span className="gdl-tracked-caps text-xs font-bold text-[#B3A374] block mb-1">
-                  Feitas à Mão sob Encomenda
-                </span>
-                <h2 id="vitrine-heading" className="font-serif text-2xl sm:text-4xl font-bold text-[#1A1A1A]">
-                  Velas Aromáticas em Destaque no Ateliê
+                <h2
+                  id="vitrine-heading"
+                  className="font-serif font-normal text-3xl sm:text-4xl text-[#2B2620]"
+                >
+                  Velas aromáticas em destaque
                 </h2>
+                <p className="text-sm text-[#5E5850] mt-1">
+                  Escolha sua coleção ou encomende direto pelo WhatsApp via Pix.
+                </p>
               </div>
               <Link
                 to="/loja"
-                className="inline-flex items-center gap-1.5 text-xs font-bold gdl-tracked-caps text-[#B3A374] hover:text-[#1A1A1A] transition-colors"
+                className="text-sm font-semibold text-[#806739] hover:text-[#2B2620] underline underline-offset-4 transition-colors"
               >
-                <span>Explorar Loja Completa</span>
-                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                Ver catálogo completo
               </Link>
             </div>
 
-            {/* Filtros de Coleções Interativos na Vitrine Principal */}
-            <div className="flex flex-wrap items-center gap-2 pb-6 mb-2" role="tablist">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  role="tab"
-                  aria-selected={selectedCategory === cat}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all border ${
-                    selectedCategory === cat
-                      ? 'bg-[#B3A374] text-white border-[#B3A374] shadow-xs'
-                      : 'bg-[#FBF9F9] text-[#59534E] border-[#B3A374]/30 hover:border-[#B3A374] hover:text-[#1A1A1A]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            {/* Filtros de Coleções Limpos */}
+            <div className="flex flex-wrap items-center gap-2 pb-7" role="tablist">
+              {categories.map((cat) => {
+                const selected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    role="tab"
+                    aria-selected={selected}
+                    className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors border cursor-pointer ${
+                      selected
+                        ? 'bg-[#806739] text-white border-[#806739]'
+                        : 'bg-[#FAF8F7] text-[#5E5850] border-[#B3A374]/40 hover:border-[#806739] hover:text-[#2B2620]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Grid Responsivo de Produtos */}
+            {/* Grade Editorial de Velas */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {displayCandles.map((product) => {
                 const whatsappUrl = getProductWhatsAppUrl(product);
-                const priceFormatted = Number(product.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const priceFormatted = Number(product.price).toLocaleString('pt-BR', {
+                  style: 'currency',
+                  currency: 'BRL'
+                });
 
                 return (
                   <article
                     key={product.id}
-                    className="bg-[#FBF9F9] rounded-2xl border border-[#B3A374]/50 overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col group"
+                    className="bg-[#FAF8F7] rounded-xl border border-[#B3A374]/45 overflow-hidden flex flex-col group transition-shadow hover:shadow-luxe"
                   >
-                    {/* Imagem do Produto */}
-                    <div className="relative aspect-square overflow-hidden bg-[#EFEBEB]">
+                    <Link
+                      to={product.route || '/loja'}
+                      className="relative aspect-square overflow-hidden bg-[#E6DFD8] block"
+                    >
                       <img
                         src={product.image}
-                        alt={`Vela aromática ${product.title} - ${product.category} Grão de Luz`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        alt={`Vela aromática ${product.title} — ${product.category}`}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         loading="lazy"
                       />
                       {product.featured && (
-                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#B3A374] text-white gdl-tracked-caps text-[9px] font-bold shadow-xs">
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FAF8F7]/90 backdrop-blur-xs text-[#806739] border border-[#B3A374]/50 text-[11px] font-medium">
                           Destaque
                         </span>
                       )}
-                    </div>
+                    </Link>
 
-                    {/* Detalhes do Produto */}
-                    <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                       <div>
-                        <span className="gdl-tracked-caps text-[9px] font-bold text-[#B3A374] block">
+                        <span className="text-[11px] text-[#806739] font-medium block">
                           {product.category}
                         </span>
-                        <Link to={product.route || '/loja'} className="hover:text-[#B3A374] transition-colors">
-                          <h3 className="font-serif font-bold text-base text-[#1A1A1A] mt-1 line-clamp-1">
+                        <Link
+                          to={product.route || '/loja'}
+                          className="hover:text-[#806739] transition-colors"
+                        >
+                          <h3 className="font-serif font-normal text-xl text-[#2B2620] mt-1 leading-snug line-clamp-2">
                             {product.title}
                           </h3>
                         </Link>
-                        <p className="text-xs text-[#59534E] line-clamp-2 mt-1">
+                        <p className="text-xs text-[#5E5850] line-clamp-2 mt-1.5 leading-relaxed">
                           {product.description}
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-[#B3A374]/20">
-                        <div className="flex items-baseline justify-between mb-3">
-                          <span className="font-serif text-xl font-bold text-[#1A1A1A]">
+                      <div className="pt-3 border-t border-[#B3A374]/25 space-y-3">
+                        <div className="flex items-baseline justify-between">
+                          <span className="font-serif font-normal text-2xl text-[#2B2620]">
                             {priceFormatted}
                           </span>
-                          <span className="text-[10px] text-[#66615B]">
+                          <span className="text-[11px] text-[#5E5850]">
                             {product.weight || '180g'}
                           </span>
                         </div>
 
-                        {/* Botões de Ação: WhatsApp Direto (Pix) + Sacola */}
                         <div className="space-y-2">
                           <a
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full py-2.5 px-3 rounded-xl bg-[#B3A374] hover:bg-[#A39263] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                            className="w-full py-2.5 px-3 rounded-lg bg-[#806739] hover:bg-[#6B552D] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
                           >
-                            <span className="material-symbols-outlined text-base">chat</span>
-                            <span>Pedir no WhatsApp (Pix)</span>
+                            <WhatsAppIcon className="w-4 h-4" />
+                            <span>Pedir via Pix no WhatsApp</span>
                           </a>
 
                           <button
+                            type="button"
                             onClick={(e) => handleAddToCart(product, e)}
-                            className="w-full py-2 px-3 rounded-xl bg-[#EFEBEB] hover:bg-[#E5DFD9] text-[#1A1A1A] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors border border-[#B3A374]/40"
+                            className="w-full py-2 px-3 rounded-lg bg-transparent hover:bg-[#EFEBEB] text-[#2B2620] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors border border-[#B3A374]/50 cursor-pointer"
                           >
-                            <span className="material-symbols-outlined text-base">shopping_bag</span>
-                            <span>Adicionar à Sacola</span>
+                            <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
+                            <span>Adicionar à sacola</span>
                           </button>
                         </div>
                       </div>
-
                     </div>
                   </article>
                 );
@@ -317,29 +358,69 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* SEÇÃO DE PERGUNTAS FREQUENTES (INFORMATION GAIN & AI OVERVIEWS) */}
-        <FaqSection />
+        {/* 5. LEMBRANCINHAS PERSONALIZADAS & EVENTOS */}
+        <section
+          className="py-16 bg-[#F8F6F5] border-b border-[#B3A374]/35"
+          aria-labelledby="eventos-heading"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#B3A374]/50 bg-[#E6DFD8]">
+                  <img
+                    src={banners.eventsBanner || '/images/vela-casamento-botanico.jpg'}
+                    alt={banners.eventsTitle || 'Lembrancinhas personalizadas Grão de Luz'}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
 
-        {/* CITAÇÃO DA FUNDADORA COM MOLDURA DOURADA PAPEL TIMBRADO (E-E-A-T) */}
-        <section className="py-20 bg-[#EFEBEB]" aria-labelledby="manifesto-heading">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-            <div className="w-12 h-12 rounded-full bg-[#B3A374]/15 border border-[#B3A374] text-[#B3A374] mx-auto flex items-center justify-center">
-              <span className="material-symbols-outlined text-3xl">format_quote</span>
-            </div>
-            <blockquote className="font-serif text-xl sm:text-3xl text-[#1A1A1A] italic leading-relaxed">
-              "{pitches.storyQuote || 'Cada vela é derramada à mão em pequenos lotes com intenção de paz, afeto e presença.'}"
-            </blockquote>
-            <div className="space-y-1">
-              <h2 id="manifesto-heading" className="gdl-tracked-caps text-xs font-bold text-[#B3A374] block">
-                {pitches.storyAuthor || `${artisanName || 'Ludimilla Galo'} • Mestra Artesã e Criadora`}
-              </h2>
-              <p className="text-xs text-[#59534E] max-w-lg mx-auto leading-relaxed">
-                {pitches.storyBio || 'O Ateliê Grão de Luz nasceu do desejo de desacelerar o ritmo do dia a dia e resgatar momentos sagrados de autocuidado através da chama e de aromas naturais da flora brasileira.'}
-              </p>
+              <div className="lg:col-span-7 space-y-4">
+                <p className="text-xs text-[#806739] font-medium">
+                  Noivas, maternidade, batizados e eventos
+                </p>
+                <h2
+                  id="eventos-heading"
+                  className="font-serif font-normal text-3xl sm:text-4xl text-[#2B2620] leading-tight"
+                >
+                  {banners.eventsTitle || 'Lembrancinhas Especiais & Eventos'}
+                </h2>
+                <p className="text-sm sm:text-base text-[#5E5850] max-w-[56ch] leading-relaxed">
+                  {banners.eventsSubtitle || 'Casamentos, maternidade, batizados e presentes corporativos feitos sob medida para a sua história, com descontos progressivos a partir de 30 unidades.'}
+                </p>
+                <div className="pt-2">
+                  <Link
+                    to="/orcamento-eventos"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B3A374] hover:bg-[#806739] text-white text-sm font-semibold transition-colors"
+                  >
+                    <span>Simular orçamento para meu evento</span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* 6. PERGUNTAS FREQUENTES & CUIDADOS BOTÂNICOS */}
+        <FaqSection />
+
+        {/* 7. PALAVRA DA ARTESÃ */}
+        <section className="py-16 sm:py-20 bg-[#F8F6F5]" aria-labelledby="manifesto-heading">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5">
+            <blockquote className="font-serif font-normal italic text-2xl sm:text-3xl text-[#2B2620] leading-relaxed">
+              “{pitches.storyQuote || 'Cada vela é derramada à mão em pequenos lotes com intenção de paz, afeto e presença.'}”
+            </blockquote>
+            <div className="pt-2 space-y-1.5">
+              <h2 id="manifesto-heading" className="text-xs font-semibold text-[#806739] tracking-wide">
+                {pitches.storyAuthor || `${artisanName || 'Ludimilla Galo'} — Mestra Artesã e Fundadora`}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5E5850] max-w-xl mx-auto leading-relaxed">
+                {pitches.storyBio || 'O Ateliê Grão de Luz nasceu em São Paulo do desejo de desacelerar o ritmo do dia a dia e resgatar momentos sagrados de autocuidado através da chama e de aromas naturais da flora brasileira.'}
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
 
       <MainFooter />

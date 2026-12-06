@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import screens from '../screensMetadata.json';
+import { useAuth } from '../context/AuthContext';
 
 export default function ScreenNavModal() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { isAuthenticated } = useAuth();
+
+  if (!isAuthenticated) {
+    return null;
+  }
 
   // Group screens by category
   const categories = screens.reduce((acc, screen) => {

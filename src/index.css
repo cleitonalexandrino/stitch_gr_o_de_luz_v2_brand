@@ -5,40 +5,48 @@
 @layer base {
   @font-face {
     font-family: 'The Seasons';
-    src: local('The Seasons'), local('TheSeasons-Regular'), local('TheSeasons');
+    src: local('The Seasons'), local('TheSeasons-Regular'), local('TheSeasons-Light'), local('TheSeasons');
+    font-weight: 300 600;
     font-display: swap;
   }
 
   :root {
     --gdl-gold: #B3A374;
     --gdl-bg: #EFEBEB;
+    --gdl-linen: #EFEBEB;
+    --gdl-stone: #DDD9D2;
     --gdl-amber: #FFBB3E;
-    --gdl-dark: #1A1A1A;
+    --gdl-bronze: #806739;
+    --gdl-ink: #2B2620;
+    --gdl-dark: #2B2620;
     --gdl-white: #FFFFFF;
-    --font-heading: 'The Seasons', 'Cormorant Garamond', 'Playfair Display', 'Cinzel', Georgia, serif;
-    --font-body: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'The Seasons', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-body: 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   html,
   body {
     margin: 0;
     padding: 0;
-    background-color: var(--gdl-bg);
-    color: var(--gdl-dark);
+    background-color: var(--gdl-linen);
+    color: var(--gdl-ink);
     font-family: var(--font-body);
-  }
-
-  /* Aplicação Oficial da Tipografia Brand Guidelines (The Seasons & Open Sans) */
-  h1, h2, h3, h4, h5, h6, .font-serif, .font-heading {
-    font-family: var(--font-heading) !important;
-  }
-
-  p, span, button, input, textarea, select, a, label {
-    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
     overscroll-behavior: none;
+  }
+
+  h1, h2, h3, h4, .font-serif, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+
+  /* Focus visível e elegante para acessibilidade via teclado */
+  :focus-visible {
+    outline: 2px solid var(--gdl-bronze);
+    outline-offset: 2px;
   }
 
   .pb-safe {
@@ -50,54 +58,99 @@
   }
 }
 
-/* Grão de Luz Luxury Botanical Brand Motifs */
-
-/* Moldura Fina Dourada Perimetral (Papel Timbrado) */
-.gdl-perimeter-frame {
-  border: 1px solid var(--gdl-gold);
-  position: relative;
+/* Faixa Metálica Dourada Escovada (Fiel ao Topo do PDF 2) */
+.gdl-metallic-gold-bar {
+  background: linear-gradient(
+    90deg,
+    #95723A 0%,
+    #C7A45B 16%,
+    #F3DC96 31%,
+    #FFF4C4 43%,
+    #AA8443 59%,
+    #DFBE72 74%,
+    #FCEEAE 86%,
+    #916E37 100%
+  );
 }
 
-/* Candlelight Bloom / Luminous Sunburst Aura */
-.gdl-candlelight-halo {
-  background: radial-gradient(circle at 50% 35%, rgba(255, 187, 62, 0.42) 0%, rgba(255, 187, 62, 0.15) 45%, rgba(239, 235, 235, 0) 75%);
+/* Horizonte Bipartido Oficial do PDF 2 (#DDD9D2 Pedra Suave -> #B3A374 Ouro Botânico) */
+.gdl-horizon-split {
+  background: linear-gradient(to bottom, #DDD9D2 0%, #DDD9D2 44%, #B3A374 44%, #B3A374 100%);
 }
 
-.gdl-candlelight-soft {
-  background: radial-gradient(ellipse at top, rgba(255, 187, 62, 0.25) 0%, rgba(239, 235, 235, 0) 70%);
+/* Círculo Bronze-Ouro Oficial para Ícones Interativos (WhatsApp & Instagram do PDF 2) */
+.gdl-bronze-circle {
+  background-color: var(--gdl-bronze);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-/* Badge de Ação Interativa Redonda Dourada (Cartão Digital) */
+.gdl-bronze-circle:hover {
+  background-color: #6B552D;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 58, 28, 0.28);
+}
+
+/* Compatibilidade com classes existentes */
 .gdl-action-circle {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background-color: var(--gdl-gold);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--gdl-bronze);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(179, 163, 116, 0.35);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
 .gdl-action-circle:hover {
-  transform: translateY(-2px) scale(1.08);
-  box-shadow: 0 8px 25px rgba(179, 163, 116, 0.5), 0 0 15px rgba(255, 187, 62, 0.4);
+  background-color: #6B552D;
+  transform: translateY(-2px);
 }
 
-/* Tipografia Editorial com Espaçamento Fino */
+.gdl-candlelight-soft {
+  background: radial-gradient(ellipse at 50% 25%, rgba(255, 187, 62, 0.16) 0%, rgba(239, 235, 235, 0) 68%);
+}
+
+/* Assinatura em Caixa-Alta Espaçada exclusiva onde o guia da marca exige (VELAS AROMÁTICAS) */
+.gdl-brand-sub {
+  font-family: var(--font-body);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
 .gdl-tracked-caps {
   font-family: var(--font-body);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Material symbols */
 .material-symbols-outlined {
   font-variation-settings:
     'FILL' 0,
-    'wght' 400,
+    'wght' 350,
     'GRAD' 0,
     'opsz' 24;
   vertical-align: middle;

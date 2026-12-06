@@ -4,6 +4,7 @@ import { useCart } from '../../context/CartContext';
 import { useCms } from '../../context/CmsContext';
 import { useAuth } from '../../context/AuthContext';
 import GraoDeLuzLogo from '../common/GraoDeLuzLogo';
+import { WhatsAppIcon, InstagramIcon, TripleGoldRibbon } from '../common/BrandIcons';
 
 export default function Navbar() {
   const { totalItems } = useCart();
@@ -32,162 +33,167 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#EFEBEB]/95 backdrop-blur-md border-b border-[#B3A374]/30 transition-all">
-      
-      {/* Faixa de Aviso Superior com Auréola Dourada Suave */}
-      <div className="bg-[#B3A374] text-[#FFFFFF] text-xs py-1.5 px-4 text-center font-body tracking-wider flex items-center justify-center gap-2 shadow-xs">
-        <span className="material-symbols-outlined text-sm text-[#FFBB3E]">spa</span>
-        <span className="gdl-tracked-caps text-[11px] font-semibold">
-          {cms?.banners?.promoBannerText || 'FRETE GRÁTIS NAS COMPRAS ACIMA DE R$ 99 PARA RAIO DE ATÉ 3KM • PAGAMENTO VIA PIX COM ATENDIMENTO HUMANIZADO'}
+    <header className="sticky top-0 z-40 bg-[#EFEBEB]/95 backdrop-blur-md border-b border-[#B3A374]/40 transition-colors overflow-x-clip">
+      {/* Assinatura Superior Oficial: Tripla Faixa Metálica Dourada (PDF 2) */}
+      <TripleGoldRibbon />
+
+      {/* Faixa Informativa de Atendimento & Frete */}
+      <div className="bg-[#B3A374] text-white text-[11px] py-1.5 px-4 text-center font-body tracking-wide">
+        <span className="font-medium">
+          {cms?.banners?.promoBannerText || 'Frete grátis nas compras acima de R$ 99 (raio de até 3km) · Pagamento via Pix direto com a artesã'}
         </span>
       </div>
 
       {/* Barra Principal de Navegação */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-3">
-        
-        {/* Lado Esquerdo: Mobile Hamburguer + Emblema Botânico & Tipografia The Seasons */}
-        <div className="flex items-center gap-2.5 shrink-0">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Lado Esquerdo: Menu Mobile + Emblema Oficial & Assinatura The Seasons */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full text-[#1A1A1A] hover:bg-[#B3A374]/10 transition-colors"
-            aria-label="Abrir menu"
+            className="md:hidden p-1.5 rounded-full text-[#2B2620] hover:bg-[#B3A374]/15 transition-colors"
+            aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
           >
             <span className="material-symbols-outlined text-2xl">
               {mobileMenuOpen ? 'close' : 'menu'}
             </span>
           </button>
 
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-            {/* Emblema Oficial com Iluminação Radiante e Moldura Circular */}
-            <GraoDeLuzLogo size="md" />
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+            <GraoDeLuzLogo size="sm" className="sm:w-12 sm:h-12" />
 
             <div className="flex flex-col shrink-0">
-              <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#1A1A1A] leading-tight whitespace-nowrap group-hover:text-[#B3A374] transition-colors">
+              <span className="font-serif font-normal text-lg sm:text-[26px] text-[#806739] leading-none whitespace-nowrap group-hover:text-[#2B2620] transition-colors">
                 Grão de Luz
               </span>
-              <span className="gdl-tracked-caps text-[9px] sm:text-[10px] text-[#B3A374] font-semibold mt-0.5 whitespace-nowrap">
+              <span className="gdl-brand-sub text-[7.5px] sm:text-[9.5px] text-[#9A8655] font-semibold mt-1 whitespace-nowrap">
                 Velas Aromáticas
               </span>
             </div>
           </Link>
         </div>
 
-        {/* Centro: Links de Navegação */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 min-w-0">
-          {navLinks.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`px-2.5 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${
-                isActive(item.path)
-                  ? 'text-[#1A1A1A] bg-[#B3A374]/20 border border-[#B3A374]/40 font-bold shadow-xs'
-                  : 'text-[#1A1A1A]/80 hover:text-[#B3A374] hover:bg-[#B3A374]/10'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        {/* Centro: Navegação Editorial Limpa */}
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2 min-w-0" aria-label="Navegação principal">
+          {navLinks.map((item) => {
+            const active = isActive(item.path);
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`relative px-2.5 lg:px-3.5 py-2 text-[13px] whitespace-nowrap transition-colors ${
+                  active
+                    ? 'text-[#2B2620] font-semibold'
+                    : 'text-[#5E5850] hover:text-[#2B2620] font-normal'
+                }`}
+              >
+                <span>{item.label}</span>
+                {active && (
+                  <span className="absolute left-3 right-3 -bottom-0.5 h-[2px] bg-[#806739] rounded-full" />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Lado Direito: Cartão Digital com Badges Redondos Dourados */}
+        {/* Lado Direito: Círculos Bronze-Ouro Oficiais (WhatsApp & Instagram) + Sacola + Admin */}
         <div className="flex items-center gap-2 shrink-0">
-          
-          {/* Microcopy orientativa discreta apenas em telas bem largas */}
-          <span className="hidden 2xl:inline-block gdl-tracked-caps text-[9px] text-[#66615B] font-medium pr-1 whitespace-nowrap">
-            Clique para interagir
-          </span>
-
-          {/* Badge Redondo Dourado WhatsApp */}
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="gdl-action-circle"
-            title="Falar no WhatsApp da Artesã"
+            className="gdl-bronze-circle w-9 h-9 sm:w-10 sm:h-10"
+            title="Conversar no WhatsApp da artesã"
+            aria-label="Conversar no WhatsApp da artesã"
           >
-            <span className="material-symbols-outlined text-xl">chat</span>
+            <WhatsAppIcon className="w-4 h-4 sm:w-[19px] sm:h-[19px]" />
           </a>
 
-          {/* Badge Redondo Dourado Instagram */}
           <a
             href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex gdl-action-circle bg-[#B3A374]/80 hover:bg-[#B3A374]"
-            title="Instagram Oficial Grão de Luz"
+            className="hidden sm:inline-flex gdl-bronze-circle w-10 h-10"
+            title="Instagram oficial Grão de Luz"
+            aria-label="Instagram oficial Grão de Luz"
           >
-            <span className="material-symbols-outlined text-xl">photo_camera</span>
+            <InstagramIcon className="w-[18px] h-[18px]" />
           </a>
 
-          {/* Sacola de Compras com Contador */}
           <Link
             to="/carrinho"
-            className="relative p-2.5 rounded-full text-[#1A1A1A] hover:bg-[#B3A374]/15 transition-colors border border-transparent hover:border-[#B3A374]/40"
+            className="relative p-2 rounded-full text-[#2B2620] hover:bg-[#B3A374]/15 transition-colors"
             aria-label="Abrir sacola de compras"
+            title="Sacola de compras"
           >
-            <span className="material-symbols-outlined text-2xl">shopping_bag</span>
+            <span className="material-symbols-outlined text-[23px]">shopping_bag</span>
             {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-[#FFBB3E] text-[#1A1A1A] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-pulse">
+              <span className="absolute -top-0.5 -right-0.5 bg-[#FFBB3E] text-[#2B2620] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-xs">
                 {totalItems}
               </span>
             )}
           </Link>
 
-          {/* Acesso Painel da Dona */}
           <Link
             to="/admin"
-            className={`p-2 rounded-full transition-colors flex items-center justify-center ${
+            className={`hidden sm:inline-flex p-2 rounded-full transition-colors items-center justify-center ${
               isAuthenticated
-                ? 'bg-[#B3A374] text-white ring-2 ring-[#FFBB3E]'
-                : 'text-[#66615B] hover:text-[#B3A374] hover:bg-[#B3A374]/15'
+                ? 'bg-[#806739] text-white ring-2 ring-[#FFBB3E]'
+                : 'text-[#5E5850] hover:text-[#806739] hover:bg-[#B3A374]/15'
             }`}
-            title={isAuthenticated ? `Logada como ${isDona ? 'Dona' : 'Equipe'}` : 'Acesso Restrito do Ateliê'}
+            title={isAuthenticated ? `Painel ativo (${isDona ? 'Dona' : 'Equipe'})` : 'Acesso restrito do ateliê'}
+            aria-label="Painel administrativo"
           >
-            <span className="material-symbols-outlined text-xl">
+            <span className="material-symbols-outlined text-[20px]">
               {isAuthenticated ? 'admin_panel_settings' : 'lock'}
             </span>
           </Link>
         </div>
       </div>
 
-      {/* Menu Gaveta Mobile */}
+      {/* Menu Mobile */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#EFEBEB] border-b border-[#B3A374]/40 px-5 py-5 space-y-4">
-          <div className="flex flex-col space-y-1">
+        <div className="md:hidden bg-[#EFEBEB] border-t border-[#B3A374]/30 px-5 py-5 space-y-4">
+          <div className="flex flex-col divide-y divide-[#B3A374]/20">
             {navLinks.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-3.5 py-3 rounded-xl text-sm font-semibold tracking-wide flex items-center justify-between ${
+                className={`py-3 text-sm flex items-center justify-between ${
                   isActive(item.path)
-                    ? 'text-[#1A1A1A] bg-[#B3A374]/20 font-bold border border-[#B3A374]/30'
-                    : 'text-[#1A1A1A] hover:bg-[#B3A374]/10'
+                    ? 'text-[#2B2620] font-semibold'
+                    : 'text-[#5E5850]'
                 }`}
               >
                 <span>{item.label}</span>
-                <span className="material-symbols-outlined text-sm text-[#B3A374]">chevron_right</span>
+                <span className="material-symbols-outlined text-base text-[#806739]">chevron_right</span>
               </Link>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-[#B3A374]/30 flex flex-col gap-2.5">
+          <div className="pt-2 flex items-center justify-center gap-4">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#B3A374] text-white font-semibold text-xs shadow-md tracking-wider uppercase"
+              className="gdl-bronze-circle w-11 h-11"
+              aria-label="WhatsApp"
             >
-              <span className="material-symbols-outlined text-base">chat</span>
-              <span>Falar no WhatsApp da Artesã</span>
+              <WhatsAppIcon className="w-5 h-5" />
             </a>
-
-            <div className="text-center pt-1">
-              <span className="gdl-tracked-caps text-[9px] text-[#66615B]">
-                CLIQUE NOS ÍCONES PARA INTERAGIR
-              </span>
-            </div>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gdl-bronze-circle w-11 h-11"
+              aria-label="Instagram"
+            >
+              <InstagramIcon className="w-5 h-5" />
+            </a>
           </div>
+          <p className="text-center text-[10px] tracking-widest uppercase text-[#806739] font-semibold">
+            Clique nos ícones para interagir
+          </p>
         </div>
       )}
     </header>
