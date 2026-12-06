@@ -1,0 +1,121 @@
+[
+  {
+    "folder": "gr_o_de_luz_velas_artesanais_mobile_landing_page",
+    "componentName": "LandingPage",
+    "route": "/",
+    "title": "Página Inicial (Landing Page Mobile)",
+    "category": "Início & Vitrine"
+  },
+  {
+    "folder": "gr_o_de_luz_velas_artesanais_loja_e_vendas",
+    "componentName": "LojaPage",
+    "route": "/loja",
+    "title": "Loja & Catálogo de Velas",
+    "category": "Início & Vitrine"
+  },
+  {
+    "folder": "gr_o_de_luz_velas_artesanais_e_rituais",
+    "componentName": "RituaisPage",
+    "route": "/rituais",
+    "title": "Velas Artesanais & Rituais",
+    "category": "Início & Vitrine"
+  },
+  {
+    "folder": "vela_pianezza_geleia_de_morango_gr_o_de_luz",
+    "componentName": "ProdutoMorangoPage",
+    "route": "/produto/morango",
+    "title": "Vela Pianezza Geleia de Morango",
+    "category": "Produtos"
+  },
+  {
+    "folder": "vela_arom_tica_cora_es_rosas_gr_o_de_luz",
+    "componentName": "ProdutoCoracoesRosasPage",
+    "route": "/produto/coracoes-rosas",
+    "title": "Vela Gel & Corações Rosas",
+    "category": "Produtos"
+  },
+  {
+    "folder": "vela_arom_tica_lembran_a_de_casamento_gr_o_de_luz",
+    "componentName": "ProdutoCasamentoPage",
+    "route": "/produto/casamento",
+    "title": "Vela Lembrancinha de Casamento",
+    "category": "Produtos"
+  },
+  {
+    "folder": "vela_arom_tica_r_chaud_cer_mica_gr_o_de_luz",
+    "componentName": "ProdutoRechaudPage",
+    "route": "/produto/rechaud",
+    "title": "Kit Réchaud Cerâmica Artesanal",
+    "category": "Produtos"
+  },
+  {
+    "folder": "vela_ch_revela_o_maternidade_gr_o_de_luz",
+    "componentName": "ProdutoChaRevelacaoPage",
+    "route": "/produto/cha-revelacao",
+    "title": "Vela Chá Revelação Maternidade",
+    "category": "Produtos"
+  },
+  {
+    "folder": "vela_lumin_ria_nossa_senhora_gr_o_de_luz",
+    "componentName": "ProdutoNossaSenhoraPage",
+    "route": "/produto/nossa-senhora",
+    "title": "Vela Luminária Nossa Senhora",
+    "category": "Produtos"
+  },
+  {
+    "folder": "item_adicionado_sacola_gr_o_de_luz",
+    "componentName": "ItemAdicionadoPage",
+    "route": "/item-adicionado",
+    "title": "Item Adicionado à Sacola (Modal)",
+    "category": "Fluxo de Compra"
+  },
+  {
+    "folder": "gr_o_de_luz_carrinho_de_compras_mobile",
+    "componentName": "CarrinhoPage",
+    "route": "/carrinho",
+    "title": "Carrinho de Compras (Sacola)",
+    "category": "Fluxo de Compra"
+  },
+  {
+    "folder": "gr_o_de_luz_identifica_o_e_entrega_mobile",
+    "componentName": "CheckoutEntregaPage",
+    "route": "/checkout/identificacao",
+    "title": "Checkout: Identificação & Entrega",
+    "category": "Fluxo de Compra"
+  },
+  {
+    "folder": "gr_o_de_luz_pagamento_mobile",
+    "componentName": "CheckoutPagamentoPage",
+    "route": "/checkout/pagamento",
+    "title": "Checkout: Pagamento (PIX / Cartão)",
+    "category": "Fluxo de Compra"
+  },
+  {
+    "folder": "pedido_confirmado_com_sucesso_gr_o_de_luz",
+    "componentName": "PedidoConfirmadoPage",
+    "route": "/pedido-confirmado",
+    "title": "Pedido Confirmado com Sucesso",
+    "category": "Fluxo de Compra"
+  },
+  {
+    "folder": "meus_pedidos_rastreamento_gr_o_de_luz",
+    "componentName": "MeusPedidosPage",
+    "route": "/meus-pedidos",
+    "title": "Meus Pedidos & Rastreamento",
+    "category": "Atendimento & Orçamentos"
+  },
+  {
+    "folder": "or_amento_personalizado_noivas_bodas",
+    "componentName": "OrcamentoEventosPage",
+    "route": "/orcamento-eventos",
+    "title": "Orçamento Noivas, Bodas & Eventos",
+    "category": "Atendimento & Orçamentos"
+  },
+  {
+    "folder": "solicita_o_enviada_gr_o_de_luz",
+    "componentName": "SolicitacaoEnviadaPage",
+    "route": "/solicitacao-enviada",
+    "title": "Solicitação de Orçamento Enviada",
+    "category": "Atendimento & Orçamentos"
+  }
+]

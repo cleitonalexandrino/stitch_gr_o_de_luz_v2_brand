@@ -1,0 +1,26 @@
+# Robots.txt - Ateliê Botânico Grão de Luz
+# Atualizado conforme diretrizes de SEO e Motores de IA (2026+)
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /item-adicionado
+Disallow: /solicitacao-enviada
+
+# Motores de IA Generativa e Agentes de Resposta (GEO / AI Overviews)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Mapa do Site Canônico
+Sitemap: https://ateliegraodeluz.com.br/sitemap.xml
+
