@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+.vercel
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Raw Stitch design export folders (reference only, not used by Vite app)
+image.png_*
+gr_o_de_luz_*
+item_adicionado_sacola_gr_o_de_luz/
+meus_pedidos_rastreamento_gr_o_de_luz/
+or_amento_personalizado_noivas_bodas/
+pedido_confirmado_com_sucesso_gr_o_de_luz/
+solicita_o_enviada_gr_o_de_luz/
+vela_*
+warm_botanical_glow/
